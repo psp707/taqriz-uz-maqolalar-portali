@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aloqa — Ilmiy va ommabop maqolalar portali</title>
+<meta name="description" content="Ilmiy va ommabop maqolalarni taqrizlash portali: maqolalar, yo‘nalishlar, taqrizlar, versiyalar.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="index.html"><span class="logo-mark">§</span><span>Taqriz<em>.uz</em></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Asosiy menyu">
+      <a href="index.html" class="">Bosh sahifa</a>
+      <a href="maqolalar.html" class="">Maqolalar</a>
+      <a href="yonalishlar.html" class="">Yo‘nalishlar</a>
+      <a href="taqrizlar.html" class="">Taqrizlar</a>
+      <a href="versiyalar.html" class="">Versiyalar</a>
+      <a href="haqimizda.html" class="">Biz haqimizda</a>
+      <a href="aloqa.html" class="active">Aloqa</a>
+              <a href="kirish.html" class="nav-cta">Kirish</a>
+        <a href="index.html" class="btn btn-primary btn-sm">Muallif bo‘lish</a>
+          </nav>
+  </div>
+</header>
+
+<main class="container"><div class="alert alert-success" role="status">📌 Bu — GitHub Pagesdagi <b>statik demo</b>. To‘liq PHP/MySQL versiyasi GitHub repodagi koddan ishga tushiriladi (README ga qarang).</div>
+      <h1>✉️ Aloqa</h1><p class="muted">Savol, hamkorlik taklifi yoki maqola bo‘yicha murojaat yuboring. Xabar bazaga saqlanadi va muharririyat manziliga jo‘natiladi.</p>
+<form method="post" action="#" class="form-card" id="contactForm">
+  <input type="hidden" name="_token" value="ca883ffc5578e22eee4858297b38e5f173839b5112bbabd90cbf0686f9e10976">  <div class="form-row"><label class="grow">Ismingiz *<input name="name" required minlength="2" value=""></label>
+  <label class="grow">Email *<input type="email" name="email" required value=""></label></div>
+  <label>Mavzu<input name="subject" maxlength="255" value=""></label>
+  <label>Xabar *<textarea name="message" rows="6" required minlength="10" maxlength="2000" placeholder="Kamida 10 belgi…"></textarea></label>
+  <button class="btn btn-primary" type="submit">✉️ Yuborish</button>
+  <p class="muted small">Spamdan himoya: 10 daqiqada 3 tadan ortiq xabar yuborib bo‘lmaydi (server tekshiruvi).</p>
+</form>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><div class="logo light"><span class="logo-mark">§</span><span>Taqriz<em>.uz</em></span></div>
+      <p>Ilmiy va ommabop maqolalarni taqrizlash portali — maqola topshirish, taqriz olish, tuzatish va nashr etish jarayoni versiyalar bilan boshqariladi.</p></div>
+    <div><h4>Bo‘limlar</h4><a href="maqolalar.html">Maqolalar</a><a href="yonalishlar.html">Yo‘nalishlar</a><a href="taqrizlar.html">Taqrizlar</a><a href="versiyalar.html">Versiyalar</a></div>
+    <div><h4>Portal</h4><a href="haqimizda.html">Biz haqimizda</a><a href="aloqa.html">Aloqa</a><a href="kirish.html">Kirish</a><a href="index.html">Ro‘yxatdan o‘tish</a></div>
+    <div><h4>Texnologiyalar</h4><p>Sof PHP (MVC) · MySQL (PDO)<br>HTML · CSS · JavaScript</p></div>
+  </div>
+  <div class="container footer-bottom">© 2026 Taqriz.uz — “Web dasturlashga kirish” mustaqil ta’lim loyihasi (9-mavzu). Andijon — 2026</div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

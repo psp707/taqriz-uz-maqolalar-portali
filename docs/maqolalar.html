@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqolalar — Ilmiy va ommabop maqolalar portali</title>
+<meta name="description" content="Ilmiy va ommabop maqolalarni taqrizlash portali: maqolalar, yo‘nalishlar, taqrizlar, versiyalar.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="index.html"><span class="logo-mark">§</span><span>Taqriz<em>.uz</em></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Asosiy menyu">
+      <a href="index.html" class="">Bosh sahifa</a>
+      <a href="maqolalar.html" class="active">Maqolalar</a>
+      <a href="yonalishlar.html" class="">Yo‘nalishlar</a>
+      <a href="taqrizlar.html" class="">Taqrizlar</a>
+      <a href="versiyalar.html" class="">Versiyalar</a>
+      <a href="haqimizda.html" class="">Biz haqimizda</a>
+      <a href="aloqa.html" class="">Aloqa</a>
+              <a href="kirish.html" class="nav-cta">Kirish</a>
+        <a href="index.html" class="btn btn-primary btn-sm">Muallif bo‘lish</a>
+          </nav>
+  </div>
+</header>
+
+<main class="container"><div class="alert alert-success" role="status">📌 Bu — GitHub Pagesdagi <b>statik demo</b>. To‘liq PHP/MySQL versiyasi GitHub repodagi koddan ishga tushiriladi (README ga qarang).</div>
+      <div class="page-head">
+  <div><h1>📚 Maqolalar</h1><p class="muted">Qidiruv, filtr, saralash va sahifalash — jami 12 ta maqola topildi.</p></div>
+  <div class="actions">
+        <a class="btn btn-outline" href="index.html">⬇ CSV eksport</a>
+  </div>
+</div>
+
+<form method="get" action="#" class="filter-bar" id="filterForm">
+  <label class="grow">Qidiruv<input type="search" name="q" id="liveSearch" value="" placeholder="Sarlavha, annotatsiya, kalit so‘z…" autocomplete="off"></label>
+  <label>Yo‘nalish
+    <select name="category" id="filterCategory">
+      <option value="">Barchasi</option>
+      <option value="4" >Adabiyot</option><option value="5" >Iqtisodiyot</option><option value="6" >Jamiyat</option><option value="2" >Tabiat va fan</option><option value="3" >Tarix</option><option value="1" >Texnologiyalar</option>    </select></label>
+    <label>Saralash
+    <select name="sort">
+      <option value="new" selected>Eng yangi</option>
+      <option value="old" >Eng eski</option>
+      <option value="title" >Sarlavha (A–Z)</option>
+      <option value="views" >Ko‘rishlar bo‘yicha</option>
+      <option value="rating" >Taqriz bahosi</option>
+    </select></label>
+  <button class="btn btn-primary self-end" type="submit">Qo‘llash</button>
+  <a class="btn btn-ghost self-end" href="maqolalar.html">Tozalash</a>
+</form>
+<p class="muted small" id="liveHint" aria-live="polite"></p>
+
+<div class="grid grid-3" id="articleGrid">
+  <article class="card article-card" data-search="sun’iy intellekt ta’limda: imkoniyatlar va xavflar sun’iy intellekt ta’lim jarayonini shaxsiylashtirish, o‘quv materialini moslashtirish va o‘qituvchi mehnatini yengillashtirish imkonini beradi. biroq akademik halollik, ma’lumotlar maxfiyligi va texnologiyaga haddan tashqari bog‘liqlik xavflari ham mavjud. sun’iy intellekt, ta’lim texnologiyalari, akademik halollik">
+    <div class="card-top"><span class="badge badge-success">Nashr qilindi</span> <span class="badge badge-info">Texnologiyalar</span><span class="badge badge-warning">⭐</span></div>
+    <h3><a href="index.html">Sun’iy intellekt ta’limda: imkoniyatlar va xavflar</a></h3>
+    <p class="muted">Sun’iy intellekt ta’lim jarayonini shaxsiylashtirish, o‘quv materialini moslashtirish va o‘qituvchi mehnatini yengillashtirish imkonini beradi. Biroq…</p>
+    <div class="score-bar"><span>Taqriz: 4.3/5</span><div class="bar" style="--value:87%"></div></div>    <div class="card-meta"><span>👤 Abdulloh Abbosov</span><span>👁 1240</span><span>✍ 1 taqriz</span><span>⧉ v3</span></div>
+    <div class="card-meta muted"><span>15.12.2026</span><span>⏱ 4 daqiqa o‘qish</span></div>
+  </article>
+  <article class="card article-card" data-search="amir temur davri adabiy muhiti temuriylar saroyidagi adabiy-badiiy hayot, shoir va olimlar homiyligi xususida. boburnoma va davr manbalari asosida adabiy muhitning shakllanishi ochib beriladi. temuriylar, adabiyot tarixi, bobur">
+    <div class="card-top"><span class="badge badge-success">Nashr qilindi</span> <span class="badge badge-info">Adabiyot</span></div>
+    <h3><a href="index.html">Amir Temur davri adabiy muhiti</a></h3>
+    <p class="muted">Temuriylar saroyidagi adabiy-badiiy hayot, shoir va olimlar homiyligi xususida. Boburnoma va davr manbalari asosida adabiy muhitning shakllanishi och…</p>
+    <div class="score-bar"><span>Taqriz: 4.3/5</span><div class="bar" style="--value:87%"></div></div>    <div class="card-meta"><span>👤 Abdulloh Abbosov</span><span>👁 720</span><span>✍ 1 taqriz</span><span>⧉ v1</span></div>
+    <div class="card-meta muted"><span>15.12.2026</span><span>⏱ 4 daqiqa o‘qish</span></div>
+  </article>
+  <article class="card article-card" data-search="quyosh energiyasi: imkoniyatlar va cheklovlar o‘zbekistonning quyosh potensiali yiliga 300 dan ortiq quyoshli kunni tashkil etadi. maqolada quyosh elektr stansiyalari uchun imkoniyatlar va saqlash muammolari muhokama qilinadi. quyosh energiyasi, qayta tiklanuvchi energiya">
+    <div class="card-top"><span class="badge badge-success">Nashr qilindi</span> <span class="badge badge-info">Tabiat va fan</span></div>
+    <h3><a href="index.html">Quyosh energiyasi: imkoniyatlar va cheklovlar</a></h3>
+    <p class="muted">O‘zbekistonning quyosh potensiali yiliga 300 dan ortiq quyoshli kunni tashkil etadi. Maqolada quyosh elektr stansiyalari uchun imkoniyatlar va saqlas…</p>
+    <div class="score-bar"><span>Taqriz: 4.3/5</span><div class="bar" style="--value:87%"></div></div>    <div class="card-meta"><span>👤 Abdulloh Abbosov</span><span>👁 540</span><span>✍ 1 taqriz</span><span>⧉ v1</span></div>
+    <div class="card-meta muted"><span>15.12.2026</span><span>⏱ 4 daqiqa o‘qish</span></div>
+  </article>
+  <article class="card article-card" data-search="bulutli texnologiyalar kichik korxonalar uchun bulutli xizmatlar kichik korxonalarga it xarajatlarini kamaytirish va masofaviy ishlash imkonini beradi. xavfsizlik va narx jihatlari taqqoslanadi. bulutli hisoblash, kob">
+    <div class="card-top"><span class="badge badge-success">Nashr qilindi</span> <span class="badge badge-info">Texnologiyalar</span></div>
+    <h3><a href="index.html">Bulutli texnologiyalar kichik korxonalar uchun</a></h3>
+    <p class="muted">Bulutli xizmatlar kichik korxonalarga IT xarajatlarini kamaytirish va masofaviy ishlash imkonini beradi. Xavfsizlik va narx jihatlari taqqoslanadi.</p>
+    <div class="score-bar"><span>Taqriz: 4.3/5</span><div class="bar" style="--value:87%"></div></div>    <div class="card-meta"><span>👤 Abdulloh Abbosov</span><span>👁 390</span><span>✍ 1 taqriz</span><span>⧉ v1</span></div>
+    <div class="card-meta muted"><span>15.12.2026</span><span>⏱ 4 daqiqa o‘qish</span></div>
+  </article>
+  <article class="card article-card" data-search="amudaryo deltasining ekologik holati va istiqbollari amudaryo deltasidagi suv tanqisligi, sho‘rlanish va cho‘llanish jarayonlari mahalliy ekotizimlarga jiddiy ta’sir ko‘rsatmoqda. tadqiqotda hududning ekologik holati va tiklash bo‘yicha takliflar beriladi. amudaryo, ekologiya, cho‘llanish">
+    <div class="card-top"><span class="badge badge-success">Nashr qilindi</span> <span class="badge badge-info">Tabiat va fan</span><span class="badge badge-warning">⭐</span></div>
+    <h3><a href="index.html">Amudaryo deltasining ekologik holati va istiqbollari</a></h3>
+    <p class="muted">Amudaryo deltasidagi suv tanqisligi, sho‘rlanish va cho‘llanish jarayonlari mahalliy ekotizimlarga jiddiy ta’sir ko‘rsatmoqda. Tadqiqotda hududning e…</p>
+    <div class="score-bar"><span>Taqriz: 4.3/5</span><div class="bar" style="--value:87%"></div></div>    <div class="card-meta"><span>👤 Abdulloh Abbosov</span><span>👁 860</span><span>✍ 1 taqriz</span><span>⧉ v2</span></div>
+    <div class="card-meta muted"><span>15.12.2026</span><span>⏱ 4 daqiqa o‘qish</span></div>
+  </article>
+  <article class="card article-card" data-search="navoiy asarlaridagi insonparvarlik g‘oyalari alisher navoiy ijodida inson qadri, adolat va ma’rifatparvarlik yetakchi mavzular sifatida tahlil qilinadi. “xamsa” dostonlaridan misollar keltiriladi. navoiy, adabiyotshunoslik, insonparvarlik">
+    <div class="card-top"><span class="badge badge-success">Nashr qilindi</span> <span class="badge badge-info">Adabiyot</span></div>
+    <h3><a href="index.html">Navoiy asarlaridagi insonparvarlik g‘oyalari</a></h3>
+    <p class="muted">Alisher Navoiy ijodida inson qadri, adolat va ma’rifatparvarlik yetakchi mavzular sifatida tahlil qilinadi. “Xamsa” dostonlaridan misollar keltirilad…</p>
+    <div class="score-bar"><span>Taqriz: 4.3/5</span><div class="bar" style="--value:87%"></div></div>    <div class="card-meta"><span>👤 Abdulloh Abbosov</span><span>👁 590</span><span>✍ 1 taqriz</span><span>⧉ v1</span></div>
+    <div class="card-meta muted"><span>15.12.2026</span><span>⏱ 4 daqiqa o‘qish</span></div>
+  </article>
+  <article class="card article-card" data-search="samarqand registoni me’morchiligining durdonalari registon ansamblining tarixiy bosqichlari, sherdor va tillakori madrasalari qurilish texnikasi hamda naqsh san’ati xususida hikoya qilinadi. registon, me’morchilik, unesco">
+    <div class="card-top"><span class="badge badge-success">Nashr qilindi</span> <span class="badge badge-info">Tarix</span></div>
+    <h3><a href="index.html">Samarqand registoni me’morchiligining durdonalari</a></h3>
+    <p class="muted">Registon ansamblining tarixiy bosqichlari, Sherdor va Tillakori madrasalari qurilish texnikasi hamda naqsh san’ati xususida hikoya qilinadi.</p>
+    <div class="score-bar"><span>Taqriz: 4.3/5</span><div class="bar" style="--value:87%"></div></div>    <div class="card-meta"><span>👤 Abdulloh Abbosov</span><span>👁 510</span><span>✍ 1 taqriz</span><span>⧉ v1</span></div>
+    <div class="card-meta muted"><span>15.12.2026</span><span>⏱ 4 daqiqa o‘qish</span></div>
+  </article>
+  <article class="card article-card" data-search="oila instituti va yoshlar tarbiyasi oiladagi tarbiya usullari yoshlarning ijtimoiy moslashuviga qanday ta’sir qiladi. oila va ta’lim muassasalari hamkorligi masalalari ko‘rib chiqiladi. oila, tarbiya, yoshlar">
+    <div class="card-top"><span class="badge badge-success">Nashr qilindi</span> <span class="badge badge-info">Jamiyat</span></div>
+    <h3><a href="index.html">Oila instituti va yoshlar tarbiyasi</a></h3>
+    <p class="muted">Oiladagi tarbiya usullari yoshlarning ijtimoiy moslashuviga qanday ta’sir qiladi. Oila va ta’lim muassasalari hamkorligi masalalari ko‘rib chiqiladi.</p>
+    <div class="score-bar"><span>Taqriz: 4.3/5</span><div class="bar" style="--value:87%"></div></div>    <div class="card-meta"><span>👤 Abdulloh Abbosov</span><span>👁 430</span><span>✍ 1 taqriz</span><span>⧉ v1</span></div>
+    <div class="card-meta muted"><span>15.12.2026</span><span>⏱ 4 daqiqa o‘qish</span></div>
+  </article>
+  <article class="card article-card" data-search="o‘zbekistonda raqamli iqtisodiyotning o‘sishi so‘nggi yillarda elektron to‘lovlar, onlayn savdo va raqamli davlat xizmatlarining kengayishi iqtisodiyot tarkibini o‘zgartirmoqda. maqolada raqamli iqtisodiyotning yaimdagi ulushi va uning o‘sish omillari tahlil qilinadi. raqamli iqtisodiyot, elektron to‘lov, onlayn savdo">
+    <div class="card-top"><span class="badge badge-success">Nashr qilindi</span> <span class="badge badge-info">Iqtisodiyot</span><span class="badge badge-warning">⭐</span></div>
+    <h3><a href="index.html">O‘zbekistonda raqamli iqtisodiyotning o‘sishi</a></h3>
+    <p class="muted">So‘nggi yillarda elektron to‘lovlar, onlayn savdo va raqamli davlat xizmatlarining kengayishi iqtisodiyot tarkibini o‘zgartirmoqda. Maqolada raqamli …</p>
+    <div class="score-bar"><span>Taqriz: 4.3/5</span><div class="bar" style="--value:87%"></div></div>    <div class="card-meta"><span>👤 Abdulloh Abbosov</span><span>👁 980</span><span>✍ 1 taqriz</span><span>⧉ v1</span></div>
+    <div class="card-meta muted"><span>15.12.2026</span><span>⏱ 4 daqiqa o‘qish</span></div>
+  </article>
+</div>
+
+<nav class="pagination" aria-label="Sahifalar">
+      <a class="active" href="maqolalar.html">1</a>
+      <a class="" href="maqolalar.html">2</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><div class="logo light"><span class="logo-mark">§</span><span>Taqriz<em>.uz</em></span></div>
+      <p>Ilmiy va ommabop maqolalarni taqrizlash portali — maqola topshirish, taqriz olish, tuzatish va nashr etish jarayoni versiyalar bilan boshqariladi.</p></div>
+    <div><h4>Bo‘limlar</h4><a href="maqolalar.html">Maqolalar</a><a href="yonalishlar.html">Yo‘nalishlar</a><a href="taqrizlar.html">Taqrizlar</a><a href="versiyalar.html">Versiyalar</a></div>
+    <div><h4>Portal</h4><a href="haqimizda.html">Biz haqimizda</a><a href="aloqa.html">Aloqa</a><a href="kirish.html">Kirish</a><a href="index.html">Ro‘yxatdan o‘tish</a></div>
+    <div><h4>Texnologiyalar</h4><p>Sof PHP (MVC) · MySQL (PDO)<br>HTML · CSS · JavaScript</p></div>
+  </div>
+  <div class="container footer-bottom">© 2026 Taqriz.uz — “Web dasturlashga kirish” mustaqil ta’lim loyihasi (9-mavzu). Andijon — 2026</div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
