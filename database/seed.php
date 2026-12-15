@@ -9,11 +9,11 @@ require $root . '/app/Core/helpers.php';
 require_once $root . '/app/Core/Database.php';
 $pdo = Database::pdo($CFG);
 $users = [
-    ['Administrator', 'admin@taqriz.uz', 'admin123', 'admin'],
-    ['Dilnoza Karimova', 'editor@taqriz.uz', 'editor123', 'editor'],
-    ['Jasur Toshpo‘latov', 'author@taqriz.uz', 'author123', 'author'],
-    ['Malika Rahimova', 'malika@taqriz.uz', 'author123', 'author'],
-    ['Sardor Qodirov', 'sardor@taqriz.uz', 'author123', 'author'],
+    ['Abdulloh Abbosov', 'admin@taqriz.uz', 'admin123', 'admin'],
+    ['Abdulloh Abbosov', 'editor@taqriz.uz', 'editor123', 'editor'],
+    ['Abdulloh Abbosov', 'author@taqriz.uz', 'author123', 'author'],
+    ['Abdulloh Abbosov', 'malika@taqriz.uz', 'author123', 'author'],
+    ['Abdulloh Abbosov', 'sardor@taqriz.uz', 'author123', 'author'],
 ];
 foreach ($users as [$name, $email, $pass, $role]) {
     $hash = password_hash($pass, PASSWORD_DEFAULT);

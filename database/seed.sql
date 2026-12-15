@@ -3,11 +3,11 @@ SET NAMES utf8mb4;
 -- Parol hashlar __HASH__ belgisi bilan: php bo‘lmaganda ham ishlashi uchun database/seed.php ham berilgan.
 SET FOREIGN_KEY_CHECKS=0;
 INSERT INTO users (id,name,email,password_hash,role,phone,bio) VALUES
-(1,'Administrator','admin@taqriz.uz','$2y$10$uZJpzqZbGYPW6P.S06V84.OTGotwxaJh/ca8bKWNgvLzxuJfvJ31i','admin','+998901112233','Portal administratori'),
-(2,'Dilnoza Karimova','editor@taqriz.uz','$2y$10$XRhcMp4xP2BASfoEa/ENeupf1Kep3dXVZv9EtpngqaFCFKhm3MvGS','editor','+998907778899','Muharrir, adabiyotshunos'),
-(3,'Jasur Toshpo‘latov','author@taqriz.uz','$2y$10$DpOKvWVeKuoWqls8zpbt1uJtl6p4XfLuwIcVIjDwpDekys33L8E3y','author','+998935554466','IT yo‘nalishi muallifi'),
-(4,'Malika Rahimova','malika@taqriz.uz','$2y$10$DpOKvWVeKuoWqls8zpbt1uJtl6p4XfLuwIcVIjDwpDekys33L8E3y','author','+998934445566','Tabiat va tarix bo‘yicha muallif'),
-(5,'Sardor Qodirov','sardor@taqriz.uz','$2y$10$DpOKvWVeKuoWqls8zpbt1uJtl6p4XfLuwIcVIjDwpDekys33L8E3y','author','+998936667788','Iqtisodiyot bo‘yicha muallif');
+(1,'Abdulloh Abbosov','admin@taqriz.uz','$2y$10$uZJpzqZbGYPW6P.S06V84.OTGotwxaJh/ca8bKWNgvLzxuJfvJ31i','admin','+998901112233','Portal administratori'),
+(2,'Abdulloh Abbosov','editor@taqriz.uz','$2y$10$XRhcMp4xP2BASfoEa/ENeupf1Kep3dXVZv9EtpngqaFCFKhm3MvGS','editor','+998907778899','Muharrir, adabiyotshunos'),
+(3,'Abdulloh Abbosov','author@taqriz.uz','$2y$10$DpOKvWVeKuoWqls8zpbt1uJtl6p4XfLuwIcVIjDwpDekys33L8E3y','author','+998935554466','IT yo‘nalishi muallifi'),
+(4,'Abdulloh Abbosov','malika@taqriz.uz','$2y$10$DpOKvWVeKuoWqls8zpbt1uJtl6p4XfLuwIcVIjDwpDekys33L8E3y','author','+998934445566','Tabiat va tarix bo‘yicha muallif'),
+(5,'Abdulloh Abbosov','sardor@taqriz.uz','$2y$10$DpOKvWVeKuoWqls8zpbt1uJtl6p4XfLuwIcVIjDwpDekys33L8E3y','author','+998936667788','Iqtisodiyot bo‘yicha muallif');
 INSERT INTO categories (id,name,slug,description,icon,is_active) VALUES
 (1,'Texnologiyalar','texnologiyalar','Axborot texnologiyalari, sun’iy intellekt va raqamli yechimlar','💻',1),
 (2,'Tabiat va fan','tabiat-va-fan','Ekologiya, biologiya va aniq fanlarga oid tadqiqotlar','🔬',1),
@@ -87,5 +87,5 @@ INSERT INTO reviews (article_id,version_id,reviewer_id,relevance_score,quality_s
 (19,19,2,4,4,3,'revision','Tadqiqot sifati yaxshi, ammo mintaqa bo‘yicha ma’lumotlar yetarli emas va xulosa shoshilinch chiqarilgan.','Cho‘l hududi misolini batafsilroq yoritish lozim.'),
 (22,22,2,2,2,1,'reject','Maqola ilmiy asosga ega emas, manbalar keltirilmagan, da’volar tekshirilmagan faktlarga tayangan.','Rad etildi. Ilmiy maqola sifatida qayta ishlash tavsiya etilmaydi.'),
 (15,15,2,4,4,4,'revision','Maqola kuchli, ammo shaxsiy ma’lumotlar maxfiyligi masalasi yetarlicha ochilmagan. Taqriz jarayoni davom etmoqda.','Maxfiylik bo‘limini alohida sarlavha bilan bering.');
-INSERT INTO contact_messages (name,email,subject,message,mail_status,ip) VALUES ('Nodira Azimova','nodira@example.uz','Hamkorlik taklifi','Portal bilan hamkorlik qilish istagimiz bor. Maqolalarimizni joylashtirish shartlarini bilmoqchimiz.','logged','127.0.0.1');
+INSERT INTO contact_messages (name,email,subject,message,mail_status,ip) VALUES ('Abdulloh Abbosov','nodira@example.uz','Hamkorlik taklifi','Portal bilan hamkorlik qilish istagimiz bor. Maqolalarimizni joylashtirish shartlarini bilmoqchimiz.','logged','127.0.0.1');
 SET FOREIGN_KEY_CHECKS=1;
