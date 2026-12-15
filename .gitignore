@@ -1,0 +1,13 @@
+.env
+*.zip
+storage/database.sqlite
+storage/logs/*
+!storage/logs/.gitkeep
+storage/uploads/image/*
+storage/uploads/pdf/*
+storage/uploads/video/*
+!storage/uploads/image/.gitkeep
+!storage/uploads/pdf/.gitkeep
+!storage/uploads/video/.gitkeep
+*.log
+.DS_Store

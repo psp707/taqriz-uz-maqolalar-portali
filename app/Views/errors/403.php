@@ -1,0 +1,1 @@
+<div class="error-page"><h1>403</h1><h2>Ruxsat yo‘q</h2><p class="muted">Bu amalni bajarishga huquqingiz yetarli emas (serverda tekshirildi). Boshqa hisob bilan kiring yoki murojaat qiling.</p><a class="btn btn-primary" href="/">Bosh sahifaga qaytish</a> <a class="btn btn-outline" href="/kirish">Kirish</a></div>
