@@ -69,29 +69,55 @@ class Article {
     }
     public function create(array $d): int {
         $d['reading_time'] = readingTime($d['body']);
-        $this->db->prepare('INSERT INTO articles (title,slug,category_id,author_id,abstract,keywords,body,status,featured,reading_time) VALUES (?,?,?,?,?,?,?,?,?,?)')
-            ->execute([$d['title'],$d['slug'],$d['category_id'],$d['author_id'],$d['abstract'],$d['keywords'],$d['body'],$d['status'],$d['featured'] ?? 0,$d['reading_time']]);
-        $id = (int)$this->db->lastInsertId();
-        // v1 versiya avtomatik yaratiladi — jarayon versiyalar bilan bog'lanadi (§5.10)
-        $this->db->prepare('INSERT INTO versions (article_id,version_number,change_note,content_snapshot,created_by) VALUES (?,?,?,? ,?)')
-            ->execute([$id, 1, 'Birinchi versiya (topsirish)', $d['body'], $d['author_id']]);
-        return $id;
+        // Maqola + v1 versiya BITTA tranzaksiyada: ikkinchi INSERT xato bersa, maqola ham yozilmaydi (izchillik, §5.10)
+        $this->db->beginTransaction();
+        try {
+            $this->db->prepare('INSERT INTO articles (title,slug,category_id,author_id,abstract,keywords,body,status,featured,reading_time) VALUES (?,?,?,?,?,?,?,?,?,?)')
+                ->execute([$d['title'],$d['slug'],$d['category_id'],$d['author_id'],$d['abstract'],$d['keywords'],$d['body'],$d['status'],$d['featured'] ?? 0,$d['reading_time']]);
+            $id = (int)$this->db->lastInsertId();
+            // v1 versiya avtomatik yaratiladi — jarayon versiyalar bilan bog'lanadi (§5.10)
+            $this->db->prepare('INSERT INTO versions (article_id,version_number,change_note,content_snapshot,created_by) VALUES (?,?,?,?,?)')
+                ->execute([$id, 1, 'Birinchi versiya (topsirish)', $d['body'], $d['author_id']]);
+            $this->db->commit();
+            return $id;
+        } catch (Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
     }
     public function update(int $id, array $d): void {
         $this->db->prepare('UPDATE articles SET title=?,slug=?,category_id=?,abstract=?,keywords=?,body=?,featured=?,reading_time=? WHERE id=?')
             ->execute([$d['title'],$d['slug'],$d['category_id'],$d['abstract'],$d['keywords'],$d['body'],$d['featured'] ?? 0, readingTime($d['body']), $id]);
     }
-    public function setStatus(int $id, string $status): void {
+    // Holatni o'zgartirish modeli o'zida tekshiradi: $role berilsa canTransition() MAJBURIY.
+    // $role = null — faqat ichki tizim chaqiruvi uchun (masalan, delete()dagi arxivlash,
+    // u controllerda huquq+CSRF tekshiruvidan keyin chaqiriladi). Tashqi har qanday chaqiruvda rol berilishi shart.
+    public function setStatus(int $id, string $status, ?string $role = null): void {
+        if ($role !== null) {
+            $st = $this->db->prepare('SELECT status FROM articles WHERE id = ?');
+            $st->execute([$id]);
+            $from = $st->fetchColumn();
+            if ($from === false) throw new DomainException('Maqola topilmadi (ID: ' . $id . ').');
+            if (!$this->canTransition((string)$from, $status, $role)) {
+                throw new DomainException('Bu holat o‘tishi mumkin emas: "' . statusLabel((string)$from) . '" → "' . statusLabel($status) . '" (' . $role . ' roli bilan).');
+            }
+        }
         $driver = $this->db->getAttribute(PDO::ATTR_DRIVER_NAME);
         $now = $driver === 'sqlite' ? "datetime('now')" : 'NOW()';
         $pub = $status === 'published' ? ", published_at = $now" : '';
         $this->db->prepare("UPDATE articles SET status=? $pub WHERE id=?")->execute([$status, $id]);
     }
     public function incrementViews(int $id): void { $this->db->prepare('UPDATE articles SET view_count = view_count + 1 WHERE id = ?')->execute([$id]); }
-    public function delete(int $id): void { // taqriz/versiya tarixi bor maqola jismoniy o'chirilmaydi — arxivlanadi (§5.4)
-        $has = (int)$this->db->query("SELECT COUNT(*) FROM reviews WHERE article_id=$id")->fetchColumn();
-        if ($has > 0) { $this->setStatus($id, 'archived'); return; }
+    // Taqriz YOKI versiya tarixi (v1 dan ko'p) bor maqola jismoniy o'chirilmaydi — arxivlanadi (§5.4).
+    // Tarixsiz qoralama (faqat v1, taqrizsiz) jismonan o'chiriladi. Qaytaradi: 'archived'|'deleted'.
+    public function delete(int $id): string {
+        $st = $this->db->prepare('SELECT COUNT(*) FROM reviews WHERE article_id = ?');
+        $st->execute([$id]); $reviews = (int)$st->fetchColumn();
+        $st = $this->db->prepare('SELECT COUNT(*) FROM versions WHERE article_id = ?');
+        $st->execute([$id]); $versions = (int)$st->fetchColumn();
+        if ($reviews > 0 || $versions > 1) { $this->setStatus($id, 'archived'); return 'archived'; }
         $this->db->prepare('DELETE FROM articles WHERE id = ?')->execute([$id]);
+        return 'deleted';
     }
     public function stats(): array {
         $c = fn($q) => (int)$this->db->query($q)->fetchColumn();

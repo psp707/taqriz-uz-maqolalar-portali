@@ -34,3 +34,6 @@ Har bir sinov lokal serverda avtomatik HTTP testlari bilan bajarildi — avval S
 | 29 | MySQL UNIQUE | Takror slug; takror (article,version) | ERROR 1062 | ✅ rad etildi |
 | 30 | MySQL CHECK | Taqriz bahosi 9 (1–5 oralig‘idan tashqarida) | ERROR 4025 | ✅ rad etildi |
 | 31 | MySQL rejimi | To‘liq e2e (kirish/taqriz/nashr/fayl/eksport) | SQLite bilan bir xil natija | ✅ 27/27 + fayl testlari (dialekt `ATTR_DRIVER_NAME` orqali ajratildi) |
+| 32 | Tranzaksiya | `create()`: versions INSERTni trigger bilan ataylab yiqitish | Maqola ham yozilmaydi (rollback), izchillik buzilmaydi | ✅ Istisno ushlandi, yetim maqola qolmadi (0 ta) |
+| 33 | Arxivlash | v2 (versiyalar tarixi) li maqolani o‘chirish; tarixsiz (faqat v1) maqolani o‘chirish | Tarixli → `archived`; tarixsiz → jismonan o‘chiriladi | ✅ Ikkalasi ham kutilgandek (404 / Arxivlandi badge) |
+| 34 | Holat tekshiruvi (model) | draft→published va in_review→published to‘g‘ridan-to‘g‘ri urinish | Model `DomainException`, holat o‘zgarmaydi | ✅ `setStatus()` ichida `canTransition()` majburiy tekshiriladi |

@@ -92,19 +92,22 @@ class ArticleController extends Controller {
     }
     public function destroy($id): void { // faqat POST + CSRF; GET bilan o'chirish mumkin emas (§5.2)
         Auth::requireRole('admin','editor','author'); verifyCsrf(); $a = $this->ownArticle((int)$id);
-        (new Article($this->db))->delete((int)$id);
-        flash('success','Maqola o‘chirildi yoki arxivlandi (taqriz tarixi bo‘lsa arxivlanadi).');
+        $res = (new Article($this->db))->delete((int)$id); // 'archived' (tarix bor) | 'deleted' (tarixsiz)
+        flash('success', $res === 'archived'
+            ? 'Maqola arxivlandi — taqriz/versiyalar tarixi saqlab qolindi.'
+            : 'Maqola o‘chirildi.');
         redirect('maqolalar');
     }
-    public function changeStatus($id): void { // Asosiy jarayon: holat o'tishlari serverda tekshiriladi (§5.10)
-        Auth::requireLogin(); verifyCsrf(); $a = $this->ownArticle((int)$id);
+    public function changeStatus($id): void { // Asosiy jarayon: huquq + holat o'tishi MODELDA majburiy tekshiriladi (§5.10)
+        Auth::requireLogin(); verifyCsrf(); $a = $this->ownArticle((int)$id); // egalik controllerda
         $to = $this->input('to_status');
-        $m = new Article($this->db);
-        if (!$m->canTransition($a['status'], $to, Auth::role())) {
-            flash('error', 'Bu holat o‘tishi mumkin emas: "'.statusLabel($a['status']).'" → "'.statusLabel($to).'" ('.Auth::role().').');
-            redirect('maqola/'.$id);
+        try {
+            // Rol uzatiladi -> setStatus() ichida canTransition() tekshiruvi bajariladi;
+            // ruxsatsiz o'tish DomainException beradi (controllerdan chetlab o'tib bo'lmaydi).
+            (new Article($this->db))->setStatus((int)$id, $to, Auth::role());
+        } catch (DomainException $e) {
+            flash('error', $e->getMessage()); redirect('maqola/'.$id);
         }
-        $m->setStatus((int)$id, $to);
         flash('success','Holat o‘zgardi: '.statusLabel($to)); redirect('maqola/'.$id);
     }
     public function exportCsv(): void { // CSV eksport: joriy filtrdagi barcha yozuvlar, UTF-8 BOM, formula himoyasi (§5.9)
